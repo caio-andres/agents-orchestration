@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07080a;
+  --fg: #f3f2ee;
+  --muted: rgba(243, 242, 238, 0.72);
+  --muted-2: rgba(243, 242, 238, 0.56);
+  --line: rgba(243, 242, 238, 0.12);
+
+  --ink: #0b0d12;
+  --copper: #ffb86b;
+  --copper-2: #ffd09a;
+  --cyan: #77f7ff;
+  --violet: #c8a7ff;
+  --acid: #eaff6a;
+
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 700px at 18% 12%, rgba(119, 247, 255, 0.14), transparent 60%),
+    radial-gradient(900px 540px at 88% 16%, rgba(200, 167, 255, 0.13), transparent 55%),
+    radial-gradient(900px 700px at 58% 86%, rgba(255, 184, 107, 0.12), transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(243, 242, 238, 0.035) 0px,
+      rgba(243, 242, 238, 0.035) 1px,
+      transparent 1px,
+      transparent 44px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(243, 242, 238, 0.03) 0px,
+      rgba(243, 242, 238, 0.03) 1px,
+      transparent 1px,
+      transparent 44px
+    ),
+    linear-gradient(180deg, #07080a 0%, #05060a 35%, #05070b 100%);
+  color: var(--fg);
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.28;
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(119, 247, 255, 0.22);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 160% 0%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(119, 247, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(119, 247, 255, 0.28);
+  }
+}
