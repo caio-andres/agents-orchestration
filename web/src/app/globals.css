@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f0e6;
+  --ink: #0b0e14;
+  --ink-2: #121826;
+  --muted: #9aa3b2;
+  --cobalt: #2f5dff;
+  --amber: #ffb703;
+  --danger: #ff4d6d;
+  --grid: rgba(245, 240, 230, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bg-atmosphere {
+  background-image:
+    radial-gradient(1200px 700px at 20% 10%, rgba(47, 93, 255, 0.22), transparent 55%),
+    radial-gradient(900px 600px at 70% 20%, rgba(255, 183, 3, 0.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 80%, rgba(245, 240, 230, 0.06), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      var(--grid) 0px,
+      var(--grid) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--grid) 0px,
+      var(--grid) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
